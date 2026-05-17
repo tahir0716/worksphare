@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /jobs/
+Allow: /profile/
+Allow: /skills/
+Disallow: /dashboard/
+Disallow: /messages/
+Disallow: /payments/
+Disallow: /verification/
+Disallow: /settings/
+Disallow: /api/
+
+Sitemap: https://worksphere.com/sitemap.xml
