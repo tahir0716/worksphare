@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Users, FileText, BarChart3, Search, Filter } from 'lucide-react'
+import { Users, FileText, BarChart3, Search, Filter, ArrowRight } from 'lucide-react'
 import IncomingRequests from './IncomingRequests'
+import AIOptimizedTalentView from './AIOptimizedTalentView'
 
 export default function EmployerView() {
   const [activeTab, setActiveTab] = useState<'pipeline' | 'postings'>('pipeline')
@@ -26,13 +27,18 @@ export default function EmployerView() {
     <div style={{ fontFamily: 'system-ui, -apple-system, sans-serif', color: '#0f172a', maxWidth: '1400px', margin: '0 auto' }}>
       
       {/* Analytics Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2.5rem', marginBottom: '3.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2.5rem', marginBottom: '3.5rem' }}>
         {stats.map((stat, i) => (
           <div key={i} style={{ padding: '1.5rem', borderRadius: '12px', background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
             <span style={{ color: '#64748b', fontSize: '0.875rem', fontWeight: '600', display: 'block', marginBottom: '0.5rem' }}>{stat.label}</span>
             <div style={{ fontSize: '2rem', fontWeight: '700', color: stat.color }}>{stat.value}</div>
           </div>
         ))}
+      </div>
+
+      {/* AI Optimized Talent Premium Feature */}
+      <div style={{ marginBottom: '3.5rem' }}>
+        <AIOptimizedTalentView />
       </div>
 
       {/* Main Pipeline Section */}

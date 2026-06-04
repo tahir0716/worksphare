@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Search, MessageCircle, HelpCircle, Mail, Phone } from "lucide-react";
+import { MessageCircle, HelpCircle, Mail, Phone } from "lucide-react";
+import SupportSearch from "@/components/SupportSearch";
 
 export const metadata = {
   title: "Help Center & Support | WorkSphere",
@@ -15,22 +16,7 @@ export default function SupportPage() {
       <section style={{ padding: "var(--space-8) 0", backgroundColor: "var(--primary)", color: "white", textAlign: "center" }}>
         <div className="container" style={{ maxWidth: "700px" }}>
           <h1 style={{ color: "white" }}>How can we help you?</h1>
-          <div style={{ 
-            backgroundColor: "white", 
-            borderRadius: "var(--radius)", 
-            padding: "var(--space-2)", 
-            display: "flex", 
-            alignItems: "center", 
-            gap: "var(--space-2)",
-            marginTop: "var(--space-4)"
-          }}>
-            <Search color="var(--text-secondary)" />
-            <input 
-              type="text" 
-              placeholder="Search help articles..." 
-              style={{ border: "none", padding: "10px", fontSize: "18px" }} 
-            />
-          </div>
+          <SupportSearch />
         </div>
       </section>
 

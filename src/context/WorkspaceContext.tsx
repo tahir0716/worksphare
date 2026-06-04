@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createClient } from '@/lib/supabase/client';
 
 type Role = 'professional' | 'employer' | 'organization' | 'researcher';
 
@@ -21,23 +22,13 @@ const WorkspaceContext = createContext<WorkspaceContextType | undefined>(undefin
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [activeRole, setActiveRoleState] = useState<Role>('professional');
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
-  const [availableBps, setAvailableBps] = useState(2000);
+  const [availableBps, setAvailableBps] = useState(150);
 
-  // Mock Progression Data for Demonstration
-  const [talentProgression] = useState({ currentLevel: 3 });
-  const [employerProgression] = useState({ currentTier: 'VIP Client/Recruiter' });
-
-  const sessionUser = {
-    id: 'user_dev_01',
-    name: 'John Doe',
-    companyName: 'GlobalTech Solutions',
-    talentProgression,
-    employerProgression
-  };
+  const [sessionUser, setSessionUser] = useState<any>(undefined);
 
   const getActiveBadgeMetadata = () => {
     if (activeRole === 'employer' || activeRole === 'organization') {
-      const tier = employerProgression.currentTier || 'Client/Recruiter';
+      const tier = sessionUser?.employerProgression?.currentTier || 'Client/Recruiter';
       
       const styles: Record<string, string> = {
         'Client/Recruiter': 'bg-[#f1f5f9] text-[#475569] border-[#cbd5e1]',
@@ -52,7 +43,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       };
     }
 
-    const level = talentProgression.currentLevel || 1;
+    const level = sessionUser?.talentProgression?.currentLevel || 1;
     return {
       label: `Level ${level}`,
       cssClass: 'bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0] px-2.5 py-1 text-[11px] rounded-md font-bold'
@@ -69,6 +60,36 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     if (cookieRole) {
       setActiveRoleState(cookieRole);
     }
+
+    const fetchSessionUser = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .single();
+
+          setSessionUser({
+            id: user.id,
+            name: profile?.full_name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'User',
+            companyName: profile?.profile_data?.companyName || 'Verified Partner',
+            talentProgression: { currentLevel: profile?.level || 3 },
+            employerProgression: { currentTier: profile?.is_subscribed ? 'VIP Client/Recruiter' : 'Client/Recruiter' },
+            email: user.email,
+            ...profile
+          });
+        } else {
+          setSessionUser(null);
+        }
+      } catch (err) {
+        console.error("Error loading session user:", err);
+        setSessionUser(null);
+      }
+    };
+    fetchSessionUser();
   }, []);
 
   const setActiveRole = async (role: Role) => {

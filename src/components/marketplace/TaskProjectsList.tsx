@@ -93,8 +93,8 @@ export default function TaskProjectsList() {
                 <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 600 }}>Stake:</span>
                 <input 
                   type="number" 
-                  min="10" 
-                  defaultValue="10"
+                  min="5" 
+                  defaultValue="5"
                   id={`bid-input-proj-${proj.id}`}
                   style={{ width: "50px", border: "none", background: "none", fontSize: "14px", fontWeight: 700, outline: "none" }}
                 />
@@ -106,8 +106,8 @@ export default function TaskProjectsList() {
                   const input = document.getElementById(`bid-input-proj-${proj.id}`) as HTMLInputElement;
                   const amount = parseInt(input.value);
                   
-                  if (amount < 10) {
-                    alert("Minimum allocation of 10 BPs required to place a bid.");
+                  if (amount < 5) {
+                    alert("Minimum allocation of 5 BPs required to place a bid.");
                     return;
                   }
 

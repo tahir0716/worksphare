@@ -14,12 +14,13 @@ export default function EmployerProfile({ data }: { data: any }) {
       {/* IDENTITY BLOCK */}
       <div style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
         <div style={{ height: '140px', background: '#0f172a' }} />
-        <div style={{ padding: '0 2rem 2rem', marginTop: '-60px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1.5rem' }}>
+        <div style={{ padding: '0 2rem 2rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.5rem' }}>
               <div style={{ 
                 width: '120px', 
                 height: '120px', 
+                marginTop: '-60px',
                 borderRadius: '24px', 
                 backgroundColor: 'white', 
                 border: '4px solid white', 
@@ -30,7 +31,7 @@ export default function EmployerProfile({ data }: { data: any }) {
               }}>
                 <Building2 size={60} color="#0D4C7A" />
               </div>
-              <div style={{ paddingBottom: '0.5rem' }}>
+              <div style={{ paddingTop: '1rem', paddingBottom: '0.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   <h1 style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>{data.companyName}</h1>
                   <span style={{ backgroundColor: '#eff6ff', color: '#2563eb', padding: '4px 10px', borderRadius: '8px', fontSize: '11px', fontWeight: 700, border: '1px solid #bfdbfe' }}>
@@ -40,7 +41,7 @@ export default function EmployerProfile({ data }: { data: any }) {
                 <p style={{ fontSize: '1rem', color: '#64748b', fontWeight: 500, margin: '4px 0 0 0' }}>{data.tagline}</p>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', paddingBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', paddingTop: '1rem', paddingBottom: '0.5rem' }}>
               <button style={{ backgroundColor: '#0D4C7A', color: 'white', padding: '10px 20px', borderRadius: '12px', fontSize: '14px', fontWeight: 700, border: 'none', cursor: 'pointer' }}>
                 Follow Company
               </button>

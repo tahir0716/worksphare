@@ -1,14 +1,55 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useWorkspace } from '@/context/WorkspaceContext';
+import { createClient } from '@/lib/supabase/client';
 import ProfessionalProfile from '@/components/dashboard/profile/ProfessionalProfile';
 import EmployerProfile from '@/components/dashboard/profile/EmployerProfile';
 import OrganizationProfile from '@/components/dashboard/profile/OrganizationProfile';
 import ResearcherProfile from '@/components/dashboard/profile/ResearcherProfile';
+import EditProfileModal from '@/components/dashboard/profile/EditProfileModal';
+import { Edit2 } from 'lucide-react';
 
 export default function ProfilePage() {
   const { activeRole } = useWorkspace();
+  const [profileData, setProfileData] = useState<any>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .single();
+        if (profile) {
+          setProfileData(profile);
+        }
+      }
+      setIsLoading(false);
+    };
+    fetchProfile();
+  }, []);
+
+  const handleSaveProfile = async (newData: any) => {
+    const res = await fetch('/api/profile/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile_data: newData })
+    });
+    if (res.ok) {
+      const updated = await res.json();
+      if (updated.profile) {
+        setProfileData(updated.profile);
+      }
+    } else {
+      alert('Failed to save profile');
+    }
+  };
 
   // MOCK DATA FOR PROFESSIONAL
   const professionalData = {
@@ -155,17 +196,51 @@ export default function ProfilePage() {
     ]
   };
 
+  if (isLoading) {
+    return <div style={{ padding: '3rem 2rem', textAlign: 'center' }}>Loading profile...</div>;
+  }
+
+  // Merge database data with mock data (db takes precedence for profile_data and specific metrics)
+  const userProfileData = profileData?.profile_data || {};
+  
+  const mergedProfessionalData = { ...professionalData, ...userProfileData, 
+    level: profileData?.level || professionalData.level,
+    compliance: profileData?.compliance || professionalData.compliance
+  };
+  
+  const mergedEmployerData = { ...employerData, ...userProfileData,
+    employerScore: profileData?.ecosystem_score || employerData.employerScore,
+  };
+  
+  const mergedOrganizationData = { ...organizationData, ...userProfileData,
+    impactScore: profileData?.ecosystem_score || organizationData.impactScore,
+  };
+  
+  const mergedResearcherData = { ...researcherData, ...userProfileData,
+    reputationScore: profileData?.ecosystem_score || researcherData.reputationScore,
+  };
+
   const renderProfileByRole = () => {
     switch (activeRole) {
       case 'employer':
-        return <EmployerProfile data={employerData} />;
+        return <EmployerProfile data={mergedEmployerData} />;
       case 'organization':
-        return <OrganizationProfile data={organizationData} />;
+        return <OrganizationProfile data={mergedOrganizationData} />;
       case 'researcher':
-        return <ResearcherProfile data={researcherData} />;
+        return <ResearcherProfile data={mergedResearcherData} />;
       case 'professional':
       default:
-        return <ProfessionalProfile data={professionalData} />;
+        return <ProfessionalProfile data={mergedProfessionalData} />;
+    }
+  };
+
+  const getCurrentDataForRole = () => {
+    switch (activeRole) {
+      case 'employer': return mergedEmployerData;
+      case 'organization': return mergedOrganizationData;
+      case 'researcher': return mergedResearcherData;
+      case 'professional':
+      default: return mergedProfessionalData;
     }
   };
 
@@ -174,16 +249,38 @@ export default function ProfilePage() {
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         
         {/* Navigation Breadcrumb / Context */}
-        <div style={{ marginBottom: '2rem' }}>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-            Account Profile
-          </h1>
-          <p style={{ fontSize: '14px', color: '#64748b', marginTop: '4px' }}>
-            Manage how your {activeRole} identity is presented to the WorkSphere ecosystem.
-          </p>
+        <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
+              Account Profile
+            </h1>
+            <p style={{ fontSize: '14px', color: '#64748b', marginTop: '4px' }}>
+              Manage how your {activeRole} identity is presented to the WorkSphere ecosystem.
+            </p>
+          </div>
+          
+          <button 
+            onClick={() => setIsEditModalOpen(true)}
+            style={{ 
+              display: 'flex', alignItems: 'center', gap: '8px', 
+              padding: '10px 20px', backgroundColor: 'white', color: '#0f172a', 
+              border: '1px solid #e2e8f0', borderRadius: '12px', 
+              fontWeight: 700, cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+            }}
+          >
+            <Edit2 size={16} /> Edit Profile
+          </button>
         </div>
 
         {renderProfileByRole()}
+
+        <EditProfileModal 
+          isOpen={isEditModalOpen} 
+          onClose={() => setIsEditModalOpen(false)} 
+          currentData={getCurrentDataForRole()}
+          role={activeRole}
+          onSave={handleSaveProfile}
+        />
 
       </div>
     </div>

@@ -16,7 +16,7 @@ export default function ResearcherView() {
       {/* Metric Cards */}
       <div style={{ 
         display: 'grid', 
-        gridTemplateColumns: 'repeat(4, 1fr)', 
+        gridTemplateColumns: 'repeat(3, 1fr)', 
         gap: 'var(--space-6)',
         marginBottom: 'var(--space-8)'
       }}>

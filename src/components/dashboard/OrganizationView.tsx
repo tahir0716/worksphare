@@ -16,7 +16,7 @@ export default function OrganizationView() {
       {/* Stats Grid */}
       <div style={{ 
         display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', 
+        gridTemplateColumns: 'repeat(3, 1fr)', 
         gap: 'var(--space-6)',
         marginBottom: 'var(--space-8)'
       }}>

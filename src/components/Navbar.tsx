@@ -1,9 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { User, Globe, Search, Menu } from "lucide-react";
 
 export default function Navbar() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const handleSearch = () => {
+    if (searchQuery.trim()) alert("Global Navbar search triggered for: " + searchQuery);
+  };
   return (
     <nav style={{
       height: "72px",
@@ -46,16 +51,19 @@ export default function Navbar() {
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
         <div style={{
           backgroundColor: "rgba(255,255,255,0.1)",
-          padding: "var(--space-1) var(--space-2)",
+          padding: "4px var(--space-2)",
           borderRadius: "var(--radius)",
           display: "flex",
           alignItems: "center",
           gap: "var(--space-1)"
         }}>
-          <Search size={18} color="rgba(255,255,255,0.6)" />
+          <Search size={18} color="rgba(255,255,255,0.6)" style={{ cursor: "pointer" }} onClick={handleSearch} />
           <input
             type="text"
             placeholder="Search..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             style={{
               background: "transparent",
               border: "none",

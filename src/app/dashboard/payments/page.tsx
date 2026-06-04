@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 
 import { 
   CreditCard, 
@@ -29,6 +30,9 @@ export default function PaymentsPage() {
     { id: "TX-90612", description: "Bank Transfer Payout", amount: "$4,800.00", commission: "$0.00", date: "May 05, 2026", status: "completed", type: "payout" },
     { id: "TX-90588", description: "Portfolio Consultation", amount: "$150.00", commission: "$7.50", date: "May 01, 2026", status: "completed", type: "earning" },
   ];
+
+  const [searchQuery, setSearchQuery] = useState("");
+
 
   return (
     <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
@@ -78,10 +82,13 @@ export default function PaymentsPage() {
           <h3>Transaction History</h3>
           <div style={{ display: "flex", gap: "var(--space-2)" }}>
             <div style={{ position: "relative" }}>
-              <Search size={16} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)" }} />
+              <Search size={16} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", cursor: "pointer", zIndex: 2 }} onClick={() => searchQuery.trim() && alert("Searching payments for: " + searchQuery)} />
               <input 
                 type="text" 
                 placeholder="Search TX ID..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && searchQuery.trim() && alert("Searching payments for: " + searchQuery)}
                 style={{ paddingLeft: "34px", height: "36px", fontSize: "14px", width: "180px" }}
               />
             </div>

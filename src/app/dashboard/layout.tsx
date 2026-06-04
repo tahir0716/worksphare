@@ -15,7 +15,9 @@ import {
   Globe,
   X,
   ArrowRight,
-  Clock
+  Clock,
+  Eye,
+  EyeOff
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
@@ -32,9 +34,15 @@ function DashboardLayoutContent({
   const { activeRole, setActiveRole, isNotificationOpen, setIsNotificationOpen, availableBps } = useWorkspaceContext();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isWalletVisible, setIsWalletVisible] = useState(true);
   const [profileData, setProfileData] = useState<any>(null);
   const [availableRoles, setAvailableRoles] = useState<any[]>([]);
   const [switching, setSwitching] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearch = () => {
+    if (searchQuery.trim()) alert("Global Search triggered for: " + searchQuery);
+  };
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -49,6 +57,11 @@ function DashboardLayoutContent({
           .single();
         
         if (profile) {
+          if (profile.onboarding_completed === false) {
+            router.push('/onboarding');
+            return;
+          }
+          
           setProfileData({ ...user, ...profile });
           
           const allRoles = [
@@ -65,12 +78,10 @@ function DashboardLayoutContent({
 
           setAvailableRoles(filteredRoles.length > 0 ? filteredRoles : allRoles);
         } else {
-          setAvailableRoles([
-            { id: 'professional', label: 'Professional', description: 'Talent & Skills Suite' },
-            { id: 'employer', label: 'Employer', description: 'Hiring & Pipelines' },
-            { id: 'organization', label: 'Organization', description: 'Admin & Teams' },
-            { id: 'researcher', label: 'Researcher', description: 'Data & Analytics' }
-          ]);
+          setProfileData(user);
+          // They signed up with OAuth and don't have a profile row yet.
+          router.push('/onboarding');
+          return;
         }
       }
     };
@@ -109,74 +120,36 @@ function DashboardLayoutContent({
     { name: "Premium Plans", icon: <CreditCard size={20} />, path: "/dashboard/subscription" },
     { name: "Profile", icon: <User size={20} />, path: "/dashboard/profile" },
     { name: "Messages", icon: <MessageSquare size={20} />, path: "/dashboard/messages" },
-    { name: "Verification", icon: <Shield size={20} />, path: "/dashboard/verification" },
-    { name: "Payments", icon: <CreditCard size={20} />, path: "/dashboard/payments" },
+    { name: "Verification", icon: <Shield size={18} />, path: "/dashboard/verification" },
+    { name: "Payments", icon: <CreditCard size={18} />, path: "/dashboard/payments" },
+    { name: "Settings", icon: <Settings size={18} />, path: "/dashboard/settings" },
   ];
 
   return (
     <div className="dashboard-layout">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div style={{ padding: "var(--space-2) var(--space-2) var(--space-4)", display: "flex", alignItems: "center", gap: "var(--space-1)" }}>
-          <Globe size={24} color="var(--accent)" />
-          <span style={{ fontSize: "20px", fontWeight: 700 }}>WorkSphere</span>
-        </div>
-
-        <nav style={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
-          {navItems.map((item) => (
-            <Link 
-              key={item.path} 
-              href={item.path} 
-              className={`sidebar-nav-item ${pathname === item.path ? 'active' : ''}`}
-            >
-              {item.icon}
-              {item.name}
-            </Link>
-          ))}
-        </nav>
-
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "var(--space-3)" }}>
-          <button 
-            className="sidebar-nav-item" 
-            style={{ width: "100%", background: "none", border: "none", textAlign: "left", cursor: "pointer" }}
-            onClick={() => alert("Settings module coming soon!")}
-          >
-            <Settings size={20} />
-            Settings
-          </button>
-          <button 
-            className="sidebar-nav-item" 
-            style={{ width: "100%", background: "none", border: "none", textAlign: "left", cursor: "pointer" }}
-            onClick={async () => {
-              const supabase = createClient();
-              await supabase.auth.signOut();
-              window.location.href = "/";
-            }}
-          >
-            <LogOut size={20} />
-            Sign Out
-          </button>
-        </div>
-      </aside>
-
-      {/* Main Content Area */}
-      <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
-        {/* Top Header */}
-        <header style={{ 
-          height: "64px", 
-          backgroundColor: "var(--surface)", 
-          borderBottom: "1px solid var(--border)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 var(--space-4)"
-        }}>
+      {/* Top Header */}
+      <header style={{ 
+        gridColumn: '2 / 3',
+        height: "64px", 
+        backgroundColor: "var(--surface)", 
+        borderBottom: "1px solid var(--border)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 var(--space-4)",
+        zIndex: 10
+      }}>
+        {/* Right Header Section */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
             <div style={{ position: "relative" }}>
-              <Search size={18} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)" }} />
+              <Search size={18} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", cursor: "pointer", zIndex: 2 }} onClick={handleSearch} />
               <input 
                 type="text" 
                 placeholder="Search everything..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 style={{ paddingLeft: "36px", width: "300px", height: "38px", backgroundColor: "var(--background)" }}
               />
             </div>
@@ -207,7 +180,12 @@ function DashboardLayoutContent({
                   }
                 `}} />
                 <span style={{ fontSize: '12px', fontWeight: 500, color: '#115e59' }}>Wallet Balance:</span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f766e' }}>{availableBps || 200} BPs</span>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f766e' }}>
+                  {isWalletVisible ? `${availableBps ?? 150} BPs` : '*** BPs'}
+                </span>
+                <div onClick={() => setIsWalletVisible(!isWalletVisible)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', color: '#0f766e', marginLeft: '4px' }}>
+                  {isWalletVisible ? <EyeOff size={14} /> : <Eye size={14} />}
+                </div>
               </div>
             )}
           </div>
@@ -241,7 +219,7 @@ function DashboardLayoutContent({
               >
                 <div style={{ textAlign: "right" }}>
                   <div style={{ fontSize: "14px", fontWeight: 600 }}>
-                    {profileData?.full_name || profileData?.email?.split('@')[0] || 'User'}
+                    {profileData?.full_name || profileData?.user_metadata?.full_name || profileData?.user_metadata?.name || profileData?.email?.split('@')[0] || 'User'}
                   </div>
                   <div style={{ fontSize: "12px", color: "var(--text-secondary)", textTransform: "capitalize" }}>
                     {activeRole}
@@ -256,11 +234,20 @@ function DashboardLayoutContent({
                   display: "flex", 
                   alignItems: "center", 
                   justifyContent: "center", 
-                  fontWeight: 700 
+                  fontWeight: 700,
+                  overflow: "hidden"
                 }}>
-                  {profileData?.full_name 
-                    ? profileData.full_name.split(' ').map((n: string) => n[0]).join('').toUpperCase() 
-                    : (profileData?.email ? profileData.email[0].toUpperCase() : 'U')}
+                  {profileData?.user_metadata?.avatar_url || profileData?.avatar_url ? (
+                    <img 
+                      src={profileData?.user_metadata?.avatar_url || profileData?.avatar_url} 
+                      alt="Profile Avatar" 
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }} 
+                    />
+                  ) : (
+                    profileData?.full_name 
+                      ? profileData.full_name.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase() 
+                      : (profileData?.email ? profileData.email[0].toUpperCase() : 'U')
+                  )}
                 </div>
               </button>
 
@@ -336,12 +323,35 @@ function DashboardLayoutContent({
               )}
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <main className="main-content">
-          {children}
-        </main>
-      </div>
+      {/* Sidebar */}
+      <aside className="sidebar" style={{ gridColumn: '1 / 2', gridRow: '1 / 3', padding: 0 }}>
+        {/* Logo Section */}
+        <Link href="/dashboard" style={{ height: "64px", padding: "0 var(--space-4)", display: "flex", alignItems: "center", gap: "var(--space-1)", textDecoration: 'none', borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
+          <Globe size={24} color="var(--accent)" />
+          <span style={{ fontSize: "20px", fontWeight: 700, color: "white" }}>WorkSphere</span>
+        </Link>
+        
+        <nav style={{ padding: "var(--space-3)", display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
+          {navItems.map((item) => (
+            <Link 
+              key={item.path} 
+              href={item.path} 
+              className={`sidebar-nav-item ${pathname === item.path ? 'active' : ''}`}
+            >
+              {item.icon}
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Main Content Area */}
+      <main className="main-content" style={{ gridColumn: '2 / 3', gridRow: '2 / 3', overflowY: 'auto' }}>
+        {children}
+      </main>
 
       {/* Notification Slide-out Drawer */}
       {isNotificationOpen && (

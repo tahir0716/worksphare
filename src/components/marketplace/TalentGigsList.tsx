@@ -37,6 +37,10 @@ type EliteProfile = {
 export default function TalentGigsList() {
   // Simulating premium status for demonstration
   const [isPremium] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const handleSearch = () => {
+    if (searchQuery.trim()) alert("Searching profiles for: " + searchQuery);
+  };
 
   const eliteProfiles: EliteProfile[] = [
     { id: "p1", name: "John Doe", title: "Senior Full-Stack Architect", skills: ["Next.js", "TypeScript", "Node.js"], score: 9.9, isVerified: true, matchAccuracy: 98 },
@@ -55,10 +59,13 @@ export default function TalentGigsList() {
       {/* Search & Intelligence Header */}
       <div style={{ marginBottom: 'var(--space-6)', display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
         <div style={{ position: "relative", flex: 1 }}>
-          <Search size={18} style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)" }} />
+          <Search size={18} style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", cursor: "pointer", zIndex: 2 }} onClick={handleSearch} />
           <input 
             type="text" 
             placeholder="Search by skills, project domain, or candidate name..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             style={{ paddingLeft: "40px", height: "48px", borderRadius: '12px', border: '1px solid var(--border)', width: '100%', fontSize: '15px' }}
           />
         </div>
