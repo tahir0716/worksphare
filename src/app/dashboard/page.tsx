@@ -35,43 +35,26 @@ export default function DashboardRootLayout() {
       return;
     }
 
-    const verifyProfileRegistration = async () => {
-      try {
-        // Query our clean profile verification api using the session ID
-        const response = await fetch(`/api/profile-check?id=${sessionUser.id}`);
-        
-        if (!response.ok) {
-          // If the profile row isn't created yet, drop them to onboarding registration
-          router.push('/onboarding');
-          return;
-        }
+    const hasCompletedOnboarding =
+      !!sessionUser.onboarding_completed || !!sessionUser.bio;
 
-        const profileStatus = await response.json();
+    if (!hasCompletedOnboarding) {
+      router.push('/onboarding');
+      return;
+    }
 
-        if (!profileStatus || !profileStatus.has_completed_onboarding) {
-          router.push('/onboarding');
-        } else {
-          // Store subscription state globally for premium UI logic
-          setIsSubscribedUser(!!profileStatus.is_subscribed);
-          setCheckingProfile(false); 
-        }
-      } catch (err) {
-        console.error("Workspace configuration clearance check failed:", err);
-        setCheckingProfile(false); // Fallback to avoid complete dashboard deadlock on network glitches
-      }
-    };
-
-    verifyProfileRegistration();
+    setIsSubscribedUser(!!sessionUser.is_subscribed);
+    setCheckingProfile(false);
   }, [sessionUser, router]);
 
   const renderActiveView = () => {
     switch (activeRole) {
       case 'employer':
-        return <EmployerView isPremium={isSubscribedUser} />;
+        return <EmployerView />;
       case 'researcher':
         return <ResearcherView />;
       case 'organization':
-        return <OrganizationView isPremium={isSubscribedUser} />;
+        return <OrganizationView />;
       case 'professional':
       default:
         return <ProfessionalView />;
@@ -129,7 +112,7 @@ export default function DashboardRootLayout() {
   }
 
   return (
-    <div style={{ padding: '2rem', backgroundColor: '#fcfbfa', minHeight: '100vh' }}>
+    <div className="dashboard-page">
       
       {/* -------------------------------------------------------------
           DASHBOARD HEADER BANNER (Shared Design System)
@@ -147,20 +130,7 @@ export default function DashboardRootLayout() {
           </div>
 
           {/* Premium Banner - SPLIT LAYOUT (Title/Statement Left, Button Right) */}
-          <div style={{ 
-            width: '100%', 
-            backgroundColor: '#0f172a', 
-            border: '1px solid #1e293b', 
-            color: 'white', 
-            padding: '2rem 3rem', 
-            borderRadius: '24px', 
-            boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.25)', 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'space-between', 
-            position: 'relative', 
-            overflow: 'hidden' 
-          }}>
+          <div className="dashboard-banner">
             {/* Left Side Content */}
             <div style={{ zIndex: 10, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               <h2 style={{ fontSize: '1.26rem', fontWeight: 900, letterSpacing: '-0.02em', margin: 0, color: 'white' }}>{config.title}</h2>
@@ -172,6 +142,7 @@ export default function DashboardRootLayout() {
             {/* Right Side Button */}
             <button
               type="button"
+              className="dashboard-banner-btn"
               onClick={config.onClick}
               style={{
                 zIndex: 10,
@@ -187,8 +158,7 @@ export default function DashboardRootLayout() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.6rem',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap'
+                cursor: 'pointer'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = config.hoverColor;

@@ -34,10 +34,10 @@ export interface MarketListingPost {
 }
 
 // Global In-Memory Registries Managed Natively by the App Container
-export let applicationListings: ProjectListing[] = [
-  { id: 'lst_1', title: 'Senior Full-Stack Developer', type: 'job', clientName: 'CloudScale AI', budgetDisplay: '$120,000 - $160,000' },
-  { id: 'lst_2', title: 'Next.js App Optimization Task', type: 'project', clientName: 'Boutique Brand', budgetDisplay: '$3,500' },
-  { id: 'lst_3', title: 'Blockchain Security Audit', type: 'project', clientName: 'DeFi protocol', budgetDisplay: '$5,000' }
+export let applicationListings: MarketListingPost[] = [
+  { id: 'lst_1', clientId: 'client_1', clientName: 'CloudScale AI', clientTrustTier: 'Verified', type: 'job', title: 'Senior Full-Stack Developer', description: '', specializationRequired: 'Engineering', budgetDisplay: '$120,000 - $160,000' },
+  { id: 'lst_2', clientId: 'client_2', clientName: 'Boutique Brand', clientTrustTier: 'Verified', type: 'project', title: 'Next.js App Optimization Task', description: '', specializationRequired: 'Engineering', budgetDisplay: '$3,500' },
+  { id: 'lst_3', clientId: 'client_3', clientName: 'DeFi protocol', clientTrustTier: 'Verified', type: 'project', title: 'Blockchain Security Audit', description: '', specializationRequired: 'Security', budgetDisplay: '$5,000' }
 ];
 
 export let communityFeedRegistry: InteractiveFeedPost[] = [];
@@ -54,6 +54,15 @@ export const addNewMarketplaceListing = (listing: Omit<MarketListingPost, 'id'>)
   activeMarketplaceRegistry.unshift(newRecord);
   return newRecord;
 };
+
+export interface Proposal {
+  id: string;
+  listingId: string;
+  candidateName: string;
+  profileReputationScore: number;
+  stakedBPs: number;
+  progression: ProfileProgression;
+}
 
 const defaultProgression: ProfileProgression = {
   currentLevel: 1,

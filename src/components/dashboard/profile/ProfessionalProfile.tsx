@@ -14,12 +14,10 @@ export default function ProfessionalProfile({ data }: { data: any }) {
       {/* IDENTITY BLOCK */}
       <div style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
         <div style={{ height: '120px', background: 'linear-gradient(90deg, #0D4C7A 0%, #00A878 100%)' }} />
-        <div style={{ padding: '0 2rem 2rem', marginTop: '-48px' }}>
+        <div style={{ padding: '0 2rem 2rem', marginTop: '-48px' }} className="profile-hero-padding">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1.5rem' }}>
-              <div style={{ 
-                width: '128px', 
-                height: '128px', 
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1.5rem', flexWrap: 'wrap', minWidth: 0 }}>
+              <div className="profile-hero-avatar" style={{ 
                 borderRadius: '24px', 
                 backgroundColor: 'white', 
                 border: '4px solid white', 
@@ -31,12 +29,12 @@ export default function ProfessionalProfile({ data }: { data: any }) {
               }}>
                 <User size={64} color="#64748b" />
               </div>
-              <div style={{ paddingBottom: '0.5rem' }}>
-                <h1 style={{ fontSize: '2rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>{data.name}</h1>
+              <div style={{ paddingBottom: '0.5rem', minWidth: 0 }}>
+                <h1 className="profile-hero-title" style={{ fontWeight: 900, color: '#0f172a', margin: 0 }}>{data.name}</h1>
                 <p style={{ fontSize: '1.1rem', color: '#64748b', fontWeight: 500, margin: '4px 0 0 0' }}>{data.headline}</p>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem', paddingBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
               <span style={{ backgroundColor: '#f0fdf4', color: '#16a34a', padding: '6px 12px', borderRadius: '10px', fontSize: '12px', fontWeight: 700, border: '1px solid #bbf7d0', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <CheckCircle size={14} /> {data.availability}
               </span>
@@ -98,7 +96,7 @@ export default function ProfessionalProfile({ data }: { data: any }) {
       </div>
 
       {/* TWO COLUMN CONTENT */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="grid-split">
         
         {/* LEFT COLUMN */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -109,7 +107,7 @@ export default function ProfessionalProfile({ data }: { data: any }) {
               <User size={20} color="#0D4C7A" /> Professional Bio
             </h3>
             <p style={{ fontSize: '1rem', lineHeight: 1.7, color: '#334155', margin: 0 }}>{data.bio}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', marginTop: '2rem', padding: '1.5rem', backgroundColor: '#f8fafc', borderRadius: '16px' }}>
+            <div className="grid-metrics" style={{ marginTop: '2rem', padding: '1.5rem', backgroundColor: '#f8fafc', borderRadius: '16px' }}>
               <div>
                 <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600, display: 'block' }}>Experience</span>
                 <span style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>{data.experienceYears} Years</span>

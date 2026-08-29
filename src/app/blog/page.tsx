@@ -41,7 +41,7 @@ export default function BlogPage() {
         <div className="container">
           <h1 style={{ textAlign: "center", marginBottom: "var(--space-6)" }}>WorkSphere Blog</h1>
           
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: "var(--space-4)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "var(--space-4)" }}>
             {posts.map((post, i) => (
               <div key={i} className="card" style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>
                 <div style={{ fontSize: "12px", color: "var(--accent)", fontWeight: 600, textTransform: "uppercase" }}>{post.category}</div>

@@ -89,7 +89,7 @@ export default function EmployerProfile({ data }: { data: any }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="grid-split">
         
         {/* LEFT COLUMN */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -112,7 +112,7 @@ export default function EmployerProfile({ data }: { data: any }) {
               <div style={{ fontSize: '12px', fontWeight: 700, color: '#00A878', backgroundColor: '#f0fdf4', padding: '4px 12px', borderRadius: '8px' }}>Active Hiring</div>
             </div>
             
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', marginBottom: '2rem' }}>
+            <div className="grid-metrics" style={{ marginBottom: '2rem' }}>
               <div style={{ textAlign: 'center', padding: '1.5rem', backgroundColor: '#f8fafc', borderRadius: '16px' }}>
                 <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0f172a' }}>{data.totalJobsPosted}</div>
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Jobs Posted</div>

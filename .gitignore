@@ -20,6 +20,9 @@
 # production
 /build
 
+# admin credential store
+.data/
+
 # misc
 .DS_Store
 *.pem

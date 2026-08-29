@@ -16,8 +16,8 @@ export default function MarketplacePage() {
 
   if (isEmployerSide) {
     return (
-      <div style={{ padding: '2rem', backgroundColor: '#fcfbfa', minHeight: '100vh' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', maxWidth: '1400px', margin: '0 auto 2rem' }}>
+      <div className="page-padding" style={{ backgroundColor: '#fcfbfa', minHeight: '100vh' }}>
+        <div className="marketplace-page-header page-shell">
           <div>
             <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>Find Top Ecosystem Talent</h1>
             <p style={{ fontSize: '0.875rem', color: '#64748b', marginTop: '4px' }}>Browse available service gigs and verified specialist portfolios.</p>
@@ -55,7 +55,7 @@ export default function MarketplacePage() {
   }
 
   return (
-    <div style={{ padding: '2rem', backgroundColor: '#fcfbfa', minHeight: '100vh' }}>
+    <div className="page-padding" style={{ backgroundColor: '#fcfbfa', minHeight: '100vh' }}>
       <div style={{ marginBottom: '1.5rem', maxWidth: '1400px', margin: '0 auto 1.5rem' }}>
         <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a' }}>Ecosystem Marketplace</h1>
         <p style={{ fontSize: '0.875rem', color: '#64748b', marginTop: '4px' }}>Bid on specific project contract deadlines or seek full career positions.</p>

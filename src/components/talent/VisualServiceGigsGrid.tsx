@@ -164,7 +164,7 @@ export default function VisualServiceGigsGrid({ itemLayout, showStartingPrices }
   ];
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 'var(--space-6)' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 'var(--space-6)' }}>
       {gigs.map((gig) => (
         <ServiceGigCard key={gig.id} gig={gig} />
       ))}

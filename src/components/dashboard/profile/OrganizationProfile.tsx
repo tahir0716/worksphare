@@ -77,7 +77,7 @@ export default function OrganizationProfile({ data }: { data: any }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="grid-split">
         
         {/* LEFT COLUMN */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -87,7 +87,7 @@ export default function OrganizationProfile({ data }: { data: any }) {
             <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0f172a', marginBottom: '1.5rem' }}>Institutional Mission & Vision</h3>
             <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#334155', marginBottom: '2rem' }}>{data.description}</p>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+            <div className="grid-2">
               <div style={{ padding: '1.5rem', backgroundColor: '#f8fafc', borderRadius: '20px', borderLeft: '6px solid #0D4C7A' }}>
                 <h4 style={{ fontSize: '12px', fontWeight: 800, color: '#0D4C7A', textTransform: 'uppercase', marginBottom: '10px' }}>Our Mission</h4>
                 <p style={{ fontSize: '14px', color: '#475569', margin: 0, lineHeight: 1.6 }}>{data.mission}</p>
@@ -106,7 +106,7 @@ export default function OrganizationProfile({ data }: { data: any }) {
             </h3>
             <p style={{ color: '#64748b', marginBottom: '2rem' }}>Active recruitment across {data.departments.length} departments. {data.totalHires} professionals hired on WorkSphere to date.</p>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+            <div className="grid-2">
               {data.departments.map((dept: any, i: number) => (
                 <div key={i} style={{ padding: '1.5rem', border: '1px solid #f1f5f9', borderRadius: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>

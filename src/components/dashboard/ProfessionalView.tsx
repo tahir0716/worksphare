@@ -43,7 +43,7 @@ export default function ProfessionalView() {
         Performance Analytics Suite
       </h3>
       
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2.5rem', marginBottom: '3.5rem' }}>
+      <div className="grid-metrics" style={{ marginBottom: '3.5rem' }}>
         
         {/* Metric Card 1 */}
         <div onClick={() => setActiveMetric('views')} style={{ padding: '1.5rem', borderRadius: '12px', background: '#ffffff', border: activeMetric === 'views' ? '2px solid #10b981' : '2px solid #e2e8f0', cursor: 'pointer', transition: 'all 0.2s ease', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.01)' }}>
@@ -77,7 +77,7 @@ export default function ProfessionalView() {
       </div>
 
       {/* Split Interactive Hub Panels */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="grid-split">
         
         {/* Left Side: Live Feed Stream */}
         <div style={{ background: '#ffffff', padding: '1.75rem', borderRadius: '12px', border: '1px solid #e2e8f0' }}>

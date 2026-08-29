@@ -185,7 +185,7 @@ export default function TalentGigsList() {
           <button style={{ background: 'none', border: 'none', color: 'var(--primary)', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>Browse All Gigs</button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 'var(--space-6)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 'var(--space-6)' }}>
           {gigs.map((gig) => (
             <div key={gig.id} className="card" style={{ padding: 0, overflow: 'hidden', border: '1px solid var(--border)' }}>
               <div style={{ height: '160px', overflow: 'hidden', position: 'relative' }}>

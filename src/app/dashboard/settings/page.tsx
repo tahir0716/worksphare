@@ -221,7 +221,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div className="page-padding page-shell" style={{ maxWidth: '800px', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <h1 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '2rem', color: '#0f172a' }}>Account Settings</h1>
 
       {/* Personal Information & Email Section */}
@@ -323,7 +323,7 @@ export default function SettingsPage() {
           </div>
           
           <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+            <div className="grid-2">
               <div>
                 <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#475569', marginBottom: '0.5rem' }}>New Password</label>
                 <div style={{ position: 'relative' }}>
@@ -340,8 +340,8 @@ export default function SettingsPage() {
               </div>
             </div>
             
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '1.5rem', marginTop: '0.5rem' }}>
-              <div style={{ width: '50%' }}>
+            <div className="settings-password-footer" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '1.5rem', marginTop: '0.5rem', gap: '1rem', flexWrap: 'wrap' }}>
+              <div className="settings-password-field">
                 <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: '#475569', marginBottom: '0.5rem' }}>Current Password (Required)</label>
                 <div style={{ position: 'relative' }}>
                   <Lock size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />

@@ -1,86 +1,119 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { User, Globe, Search, Menu } from "lucide-react";
+import { Globe, Search, Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Separator } from "@/components/ui/separator";
 
 export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const handleSearch = () => {
     if (searchQuery.trim()) alert("Global Navbar search triggered for: " + searchQuery);
   };
+
+  const closeMenu = () => setIsMobileMenuOpen(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("nav-scroll-lock", isMobileMenuOpen);
+    return () => document.body.classList.remove("nav-scroll-lock");
+  }, [isMobileMenuOpen]);
+
   return (
-    <nav style={{
-      height: "72px",
-      backgroundColor: "var(--primary)",
-      color: "white",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      padding: "0 var(--space-4)",
-      position: "sticky",
-      top: 0,
-      zIndex: 1000,
-      boxShadow: "var(--shadow-md)"
-    }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
-        <Link href="/" style={{
-          fontSize: "24px",
-          fontWeight: 700,
-          color: "white",
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--space-1)"
-        }}>
-          <Globe size={28} color="var(--accent)" />
+    <nav className="public-navbar">
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", minWidth: 0 }}>
+        <Link
+          href="/"
+          style={{
+            fontSize: "clamp(18px, 4vw, 24px)",
+            fontWeight: 700,
+            color: "white",
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-1)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          <Globe size={28} color="var(--brand-accent)" />
           WorkSphere
         </Link>
 
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--space-3)",
-          marginLeft: "var(--space-4)"
-        }} className="nav-links">
+        <div className="nav-links">
           <Link href="/jobs" style={{ color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Opportunities</Link>
           <Link href="/talent" style={{ color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>Find Talent</Link>
           <Link href="/about" style={{ color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>About</Link>
         </div>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
-        <div style={{
-          backgroundColor: "rgba(255,255,255,0.1)",
-          padding: "4px var(--space-2)",
-          borderRadius: "var(--radius)",
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--space-1)"
-        }}>
-          <Search size={18} color="rgba(255,255,255,0.6)" style={{ cursor: "pointer" }} onClick={handleSearch} />
-          <input
+      <div className="nav-actions">
+        <div className="nav-search-wrap">
+          <Search
+            size={18}
+            color="rgba(255,255,255,0.6)"
+            style={{ cursor: "pointer", flexShrink: 0 }}
+            onClick={handleSearch}
+          />
+          <Input
             type="text"
             placeholder="Search..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-            style={{
-              background: "transparent",
-              border: "none",
-              color: "white",
-              outline: "none",
-              fontSize: "14px",
-              width: "200px"
-            }}
+            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+            className="nav-search-input h-8 border-0 bg-transparent shadow-none focus-visible:ring-0"
           />
         </div>
 
-        <Link href="/login" className="btn btn-secondary" style={{ height: "38px" }}>
-          Sign In
+        <Link href="/login" className="nav-desktop-cta">
+          <Button variant="secondary" size="sm" className="h-9 bg-white text-primary hover:bg-white/90">
+            Sign In
+          </Button>
         </Link>
-        <Link href="/register" className="btn btn-primary" style={{ height: "38px", backgroundColor: "var(--accent)" }}>
-          Join Now
+        <Link href="/register" className="nav-desktop-cta">
+          <Button size="sm" className="h-9 bg-[var(--brand-accent)] text-white hover:bg-[var(--brand-accent)]/90">
+            Join Now
+          </Button>
         </Link>
+
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetTrigger
+            className="nav-menu-toggle"
+            render={<button type="button" aria-label="Open menu" />}
+          >
+            <Menu size={24} />
+          </SheetTrigger>
+          <SheetContent side="right" className="w-full max-w-xs gap-6">
+            <SheetHeader>
+              <SheetTitle className="flex items-center gap-2">
+                <Globe size={20} className="text-[var(--brand-accent)]" />
+                WorkSphere
+              </SheetTitle>
+            </SheetHeader>
+            <div className="flex flex-col gap-4 px-1">
+              <Link href="/jobs" onClick={closeMenu} className="font-medium">Opportunities</Link>
+              <Link href="/talent" onClick={closeMenu} className="font-medium">Find Talent</Link>
+              <Link href="/about" onClick={closeMenu} className="font-medium">About</Link>
+              <Separator />
+              <Link href="/login" onClick={closeMenu}>
+                <Button variant="outline" className="w-full">Sign In</Button>
+              </Link>
+              <Link href="/register" onClick={closeMenu}>
+                <Button className="w-full bg-[var(--brand-accent)] text-white hover:bg-[var(--brand-accent)]/90">
+                  Join Now
+                </Button>
+              </Link>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </nav>
   );

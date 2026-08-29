@@ -105,7 +105,7 @@ export default function ProjectsStreamContainer({ bidFloor }: { bidFloor: number
           <p style={{ fontSize: "14px", color: "var(--text-secondary)", marginBottom: "var(--space-4)", lineHeight: 1.5 }}>{proj.description}</p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "var(--space-4)" }}>
-            {proj.skills.map(skill => (
+            {proj.skills.map((skill: string) => (
               <span key={skill} style={{ fontSize: "11px", backgroundColor: "var(--background)", padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--border)", color: "var(--text-primary)", fontWeight: 500 }}>{skill}</span>
             ))}
           </div>

@@ -14,12 +14,7 @@ export default function ResearcherView() {
     <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
 
       {/* Metric Cards */}
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(3, 1fr)', 
-        gap: 'var(--space-6)',
-        marginBottom: 'var(--space-8)'
-      }}>
+      <div className="grid-metrics" style={{ marginBottom: 'var(--space-8)' }}>
         {metrics.map((m, i) => (
           <div key={i} style={{ 
             backgroundColor: 'white', 
@@ -51,7 +46,7 @@ export default function ResearcherView() {
       </div>
 
       {/* Main Research Content */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 'var(--space-6)' }}>
+      <div className="grid-split">
         <div style={{ backgroundColor: 'white', borderRadius: '20px', border: '1px solid var(--border)', padding: 'var(--space-6)' }}>
           <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '20px' }}>Active Scholarly Projects</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

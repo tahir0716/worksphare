@@ -11,7 +11,8 @@ import {
   Briefcase, 
   Star,
   Bookmark,
-  Users
+  Users,
+  ChevronRight
 } from "lucide-react";
 import { useWorkspaceContext } from "@/context/WorkspaceContext";
 import { addProposal } from "@/backend/mockDatabase";
@@ -37,6 +38,7 @@ interface JobVacanciesListProps {
 
 export default function JobVacanciesList({ searchPlaceholder, filterHeading }: JobVacanciesListProps) {
   const { deductBps } = useWorkspaceContext();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [opportunities] = useState<Opportunity[]>([
     {
       id: "1",
@@ -80,9 +82,18 @@ export default function JobVacanciesList({ searchPlaceholder, filterHeading }: J
   ]);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: "var(--space-4)" }}>
+    <div className={`grid-sidebar-layout${filtersOpen ? " filters-open" : ""}`}>
+      <button
+        type="button"
+        className="filter-toggle-btn btn btn-secondary"
+        style={{ height: "38px", gridColumn: "1 / -1" }}
+        onClick={() => setFiltersOpen(!filtersOpen)}
+      >
+        <Filter size={16} />
+        {filtersOpen ? "Hide Filters" : "Show Filters"}
+      </button>
       {/* Filters Sidebar */}
-      <aside style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
+      <aside className="filter-panel-mobile" style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
         <div className="card">
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", marginBottom: "var(--space-3)" }}>
             <Filter size={18} color="var(--primary)" />

@@ -112,7 +112,7 @@ export default function JobsStreamContainer({ bidFloor }: { bidFloor: number }) 
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "var(--space-4)" }}>
-            {opt.skills.map(skill => (
+            {opt.skills.map((skill: string) => (
               <span key={skill} style={{ fontSize: "11px", backgroundColor: "var(--background)", padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--border)", color: "var(--text-primary)", fontWeight: 500 }}>{skill}</span>
             ))}
           </div>

@@ -75,7 +75,7 @@ export default function FindTalentPage() {
                   </div>
                   <p style={{ color: "#6B7280", fontSize: "14px", marginBottom: "10px" }}>{person.title} · {person.location}</p>
                   <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                    {person.skills.map(skill => (
+                    {person.skills.map((skill: string) => (
                       <span key={skill} style={{ background: "#F0F9FF", color: "#0D4C7A", padding: "3px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500 }}>{skill}</span>
                     ))}
                   </div>

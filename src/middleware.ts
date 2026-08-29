@@ -32,10 +32,20 @@ export async function middleware(request: NextRequest) {
   )
 
   const { data: { user } } = await supabase.auth.getUser()
+  const pathname = request.nextUrl.pathname
 
   // Protected routes under /dashboard
-  if (request.nextUrl.pathname.startsWith('/dashboard')) {
+  if (pathname.startsWith('/dashboard')) {
     if (!user) {
+      return NextResponse.redirect(new URL('/login', request.url))
+    }
+  }
+
+  // Admin console routes (auth pages are public)
+  if (pathname.startsWith('/admin')) {
+    const publicAdminPaths = ['/admin/login', '/admin/forgot-password', '/admin/reset-password']
+    const isPublicAdmin = publicAdminPaths.some((p) => pathname.startsWith(p))
+    if (!isPublicAdmin && !request.cookies.get('worksphere_admin_session')?.value) {
       return NextResponse.redirect(new URL('/login', request.url))
     }
   }

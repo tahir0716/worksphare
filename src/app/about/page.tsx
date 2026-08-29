@@ -21,11 +21,10 @@ export default function AboutPage() {
         textAlign: "center"
       }}>
         <div className="container" style={{ maxWidth: "800px" }}>
-          <h1 style={{ color: "white", fontSize: "48px", marginBottom: "var(--space-3)" }}>
+          <h1 className="hero-title" style={{ color: "white", marginBottom: "var(--space-3)" }}>
             Our Mission: Empowering the Global Workforce
           </h1>
-          <p style={{
-            fontSize: "20px",
+          <p className="hero-subtitle" style={{
             opacity: 0.9,
             marginBottom: "var(--space-4)",
             lineHeight: "1.6"
@@ -38,7 +37,7 @@ export default function AboutPage() {
       {/* Our Story */}
       <section style={{ padding: "var(--space-8) 0", backgroundColor: "var(--surface)" }}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-6)", alignItems: "center" }}>
+          <div className="grid-2" style={{ alignItems: "center" }}>
             <div>
               <h2 style={{ fontSize: "32px", color: "var(--primary)" }}>The WorkSphere Story</h2>
               <p style={{ color: "var(--text-secondary)", marginBottom: "var(--space-3)", fontSize: "18px" }}>

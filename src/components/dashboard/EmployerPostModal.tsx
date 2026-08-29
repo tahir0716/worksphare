@@ -77,7 +77,7 @@ export default function EmployerPostModal({ onClose, sessionUser, activeRole }: 
           {/* Toggle Type Field */}
           <div>
             <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>Listing Strategy Type</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+            <div className="grid-2" style={{ gap: '0.75rem' }}>
               <button
                 type="button"
                 onClick={() => setListingType('job')}
@@ -127,7 +127,7 @@ export default function EmployerPostModal({ onClose, sessionUser, activeRole }: 
             <textarea required rows={4} placeholder="Detail execution milestones, stack specifications, or testing loops..." value={description} onChange={e => setDescription(e.target.value)} style={{ width: '100%', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', fontSize: '14px', outline: 'none', resize: 'vertical' }} />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="grid-2">
             <div>
               <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>Target Specialization</label>
               <input type="text" placeholder="e.g. AI/ML, Cyber Security" value={specialization} onChange={e => setSpecialization(e.target.value)} style={{ width: '100%', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', fontSize: '14px', outline: 'none' }} />

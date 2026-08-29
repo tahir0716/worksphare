@@ -138,7 +138,7 @@ export default function RegisterPage() {
                   </div>
                 ) : (
                   <>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)", marginBottom: "var(--space-4)" }}>
+                    <div className="grid-2" style={{ marginBottom: "var(--space-4)" }}>
                       {roles.map((r) => (
                         <div key={r.id} onClick={() => setRole(r.id)} style={{ border: role === r.id ? "2px solid var(--primary)" : "1px solid var(--border)", borderRadius: "var(--radius)", padding: "var(--space-3)", cursor: "pointer", transition: "all 0.2s", backgroundColor: role === r.id ? "rgba(13,76,122,0.05)" : "transparent", position: "relative" }}>
                           {role === r.id && <CheckCircle2 size={18} color="var(--primary)" style={{ position: "absolute", top: "8px", right: "8px" }} />}

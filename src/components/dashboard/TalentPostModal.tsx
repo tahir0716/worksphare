@@ -39,7 +39,7 @@ export default function TalentPostModal({ onClose, sessionUser, activeRole }: { 
             <textarea required rows={5} placeholder="Share open-source updates, abstract milestones, or showcase recent portfolio uploads..." value={contentBody} onChange={e => setContentBody(e.target.value)} style={{ width: '100%', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '12px', fontSize: '14px', outline: 'none', resize: 'vertical' }} />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="grid-2">
             <div>
               <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>Specialization Focus</label>
               <input type="text" placeholder="e.g. Linguistics, Next.js Optimization" value={specialization} onChange={e => setSpecialization(e.target.value)} style={{ width: '100%', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', fontSize: '14px', outline: 'none' }} />

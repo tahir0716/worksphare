@@ -4,7 +4,7 @@ import React from 'react';
 import { 
   User, MapPin, BookOpen, Microscope, FileText, 
   Award, CheckCircle, Star, Users, Link as LinkIcon,
-  Search, Terminal, Globe, ShieldCheck, Mail
+  Search, Terminal, Globe, ShieldCheck, Mail, ExternalLink
 } from 'lucide-react';
 
 export default function ResearcherProfile({ data }: { data: any }) {
@@ -76,7 +76,7 @@ export default function ResearcherProfile({ data }: { data: any }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+      <div className="grid-split">
         
         {/* LEFT COLUMN */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>

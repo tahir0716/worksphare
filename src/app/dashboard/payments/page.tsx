@@ -35,8 +35,8 @@ export default function PaymentsPage() {
 
 
   return (
-    <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "var(--space-4)" }}>
+    <div className="page-shell">
+      <div className="flex-page-header">
         <div>
           <h1>Payments & Earnings</h1>
           <p style={{ color: "var(--text-secondary)" }}>Manage your earnings, payouts, and escrow history.</p>
@@ -78,10 +78,10 @@ export default function PaymentsPage() {
 
       {/* Transaction History */}
       <div className="card">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "var(--space-4)" }}>
-          <h3>Transaction History</h3>
-          <div style={{ display: "flex", gap: "var(--space-2)" }}>
-            <div style={{ position: "relative" }}>
+        <div className="flex-toolbar" style={{ justifyContent: "space-between", marginBottom: "var(--space-4)" }}>
+          <h3 style={{ width: "100%" }}>Transaction History</h3>
+          <div className="flex-toolbar" style={{ flex: 1, justifyContent: "flex-end" }}>
+            <div style={{ position: "relative", flex: "1 1 180px", maxWidth: "280px", minWidth: "140px" }}>
               <Search size={16} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", cursor: "pointer", zIndex: 2 }} onClick={() => searchQuery.trim() && alert("Searching payments for: " + searchQuery)} />
               <input 
                 type="text" 
@@ -89,7 +89,7 @@ export default function PaymentsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && searchQuery.trim() && alert("Searching payments for: " + searchQuery)}
-                style={{ paddingLeft: "34px", height: "36px", fontSize: "14px", width: "180px" }}
+                style={{ paddingLeft: "34px", height: "36px", fontSize: "14px", width: "100%" }}
               />
             </div>
             <button className="btn btn-secondary" style={{ height: "36px", padding: "0 var(--space-2)" }}>
@@ -98,7 +98,8 @@ export default function PaymentsPage() {
           </div>
         </div>
 
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <div className="table-scroll-wrap">
+        <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "640px" }}>
           <thead>
             <tr style={{ borderBottom: "1px solid var(--border)", textAlign: "left" }}>
               <th style={{ padding: "var(--space-2) 0", fontSize: "14px", color: "var(--text-secondary)" }}>Description / ID</th>
@@ -147,6 +148,7 @@ export default function PaymentsPage() {
             ))}
           </tbody>
         </table>
+        </div>
 
         <div style={{ marginTop: "var(--space-4)", display: "flex", alignItems: "center", gap: "8px", padding: "var(--space-2)", backgroundColor: "rgba(13, 76, 122, 0.05)", borderRadius: "var(--radius)", fontSize: "13px" }}>
           <Info size={16} color="var(--primary)" />

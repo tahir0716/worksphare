@@ -36,7 +36,7 @@ export default function JobDetailClient({ slug }: { slug: string }) {
           <ChevronLeft size={16} /> Back to Opportunities
         </Link>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 350px", gap: "24px" }}>
+        <div className="grid-detail-layout">
           <div>
             <div style={{ background: "white", borderRadius: "12px", padding: "32px", border: "1px solid #E5E7EB", marginBottom: "24px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "24px" }}>

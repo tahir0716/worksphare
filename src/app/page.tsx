@@ -2,6 +2,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Briefcase, Users, ShieldCheck, CreditCard, Star, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   return (
@@ -15,22 +18,13 @@ export default function Home() {
         borderBottom: "1px solid var(--border)"
       }}>
         <div className="container" style={{ textAlign: "center", maxWidth: "900px" }}>
-          <span style={{ 
-            color: "var(--accent)", 
-            fontWeight: 700, 
-            letterSpacing: "1px", 
-            textTransform: "uppercase",
-            fontSize: "14px",
-            display: "block",
-            marginBottom: "var(--space-2)"
-          }}>
+          <Badge variant="secondary" className="mb-4 bg-accent text-[var(--brand-accent)] uppercase tracking-wide">
             Global Professional Ecosystem
-          </span>
-          <h1 style={{ fontSize: "48px", color: "var(--navy)", marginBottom: "var(--space-3)" }}>
+          </Badge>
+          <h1 className="hero-title" style={{ color: "var(--navy)", marginBottom: "var(--space-3)" }}>
             The Only Professional Identity You’ll Ever Need
           </h1>
-          <p style={{ 
-            fontSize: "20px", 
+          <p className="hero-subtitle" style={{ 
             color: "var(--text-secondary)", 
             marginBottom: "var(--space-4)",
             lineHeight: "1.6"
@@ -38,12 +32,16 @@ export default function Home() {
             WorkSphere consolidates freelancing, job hunting, and recruitment into a single trusted ecosystem. 
             Build your reputation, find opportunities, and collaborate globally.
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: "var(--space-3)" }}>
-            <Link href="/register" className="btn btn-primary" style={{ padding: "0 var(--space-4)", fontSize: "18px", height: "52px" }}>
-              Get Started for Free <ArrowRight size={20} />
+          <div className="flex-center-wrap">
+            <Link href="/register">
+              <Button size="lg" className="h-12 gap-2 px-6 text-base bg-[var(--brand-accent)] text-white hover:bg-[var(--brand-accent)]/90">
+                Get Started for Free <ArrowRight className="size-5" />
+              </Button>
             </Link>
-            <Link href="/jobs" className="btn btn-secondary" style={{ padding: "0 var(--space-4)", fontSize: "18px", height: "52px" }}>
-              Browse Opportunities
+            <Link href="/jobs">
+              <Button variant="outline" size="lg" className="h-12 px-6 text-base">
+                Browse Opportunities
+              </Button>
             </Link>
           </div>
         </div>
@@ -59,25 +57,33 @@ export default function Home() {
             gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", 
             gap: "var(--space-4)" 
           }}>
-            <div className="card">
-              <div style={{ backgroundColor: "rgba(13, 76, 122, 0.1)", width: "48px", height: "48px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "var(--space-3)" }}>
-                <Briefcase color="var(--primary)" size={24} />
-              </div>
-              <h3>Opportunity Marketplace</h3>
-              <p style={{ color: "var(--text-secondary)" }}>
-                From freelance gigs to full-time remote roles. Filter by pay, location, and skills to find your perfect match.
-              </p>
-            </div>
+            <Card className="h-full shadow-sm">
+              <CardHeader>
+                <div style={{ backgroundColor: "rgba(13, 76, 122, 0.1)", width: "48px", height: "48px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "var(--space-2)" }}>
+                  <Briefcase color="var(--primary)" size={24} />
+                </div>
+                <CardTitle>Opportunity Marketplace</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <p style={{ color: "var(--text-secondary)" }}>
+                  From freelance gigs to full-time remote roles. Filter by pay, location, and skills to find your perfect match.
+                </p>
+              </CardContent>
+            </Card>
 
-            <div className="card">
-              <div style={{ backgroundColor: "rgba(0, 168, 120, 0.1)", width: "48px", height: "48px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "var(--space-3)" }}>
-                <ShieldCheck color="var(--accent)" size={24} />
-              </div>
-              <h3>Trust & Verification</h3>
-              <p style={{ color: "var(--text-secondary)" }}>
-                Verified identities and skills. Our multi-dimensional reputation system ensures you work with the best.
-              </p>
-            </div>
+            <Card className="h-full shadow-sm">
+              <CardHeader>
+                <div style={{ backgroundColor: "rgba(0, 168, 120, 0.1)", width: "48px", height: "48px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "var(--space-2)" }}>
+                  <ShieldCheck color="var(--brand-accent)" size={24} />
+                </div>
+                <CardTitle>Trust & Verification</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <p style={{ color: "var(--text-secondary)" }}>
+                  Verified identities and skills. Our multi-dimensional reputation system ensures you work with the best.
+                </p>
+              </CardContent>
+            </Card>
 
             <div className="card">
               <div style={{ backgroundColor: "rgba(245, 158, 11, 0.1)", width: "48px", height: "48px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "var(--space-3)" }}>

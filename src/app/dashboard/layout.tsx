@@ -9,18 +9,18 @@ import {
   Shield, 
   CreditCard, 
   Settings, 
-  LogOut,
   Bell,
   Search,
   Globe,
   X,
+  Menu,
   ArrowRight,
   Clock,
   Eye,
   EyeOff
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { WorkspaceProvider, useWorkspaceContext } from "@/context/WorkspaceContext";
 
@@ -34,6 +34,8 @@ function DashboardLayoutContent({
   const { activeRole, setActiveRole, isNotificationOpen, setIsNotificationOpen, availableBps } = useWorkspaceContext();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isWalletVisible, setIsWalletVisible] = useState(true);
   const [profileData, setProfileData] = useState<any>(null);
   const [availableRoles, setAvailableRoles] = useState<any[]>([]);
@@ -88,6 +90,31 @@ function DashboardLayoutContent({
     fetchProfile();
   }, []);
 
+  useEffect(() => {
+    setIsProfileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isProfileOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setIsProfileOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsProfileOpen(false);
+    };
+
+    document.addEventListener("click", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isProfileOpen]);
+
   const handleWorkspaceSwitch = async (newRole: any) => {
     if (newRole === activeRole) {
       setIsProfileOpen(false);
@@ -125,24 +152,28 @@ function DashboardLayoutContent({
     { name: "Settings", icon: <Settings size={18} />, path: "/dashboard/settings" },
   ];
 
+  const closeSidebar = () => setIsSidebarOpen(false);
+  const isMessagesRoute = pathname === "/dashboard/messages";
+
   return (
     <div className="dashboard-layout">
+      {isSidebarOpen && (
+        <div className="sidebar-overlay visible" onClick={closeSidebar} aria-hidden="true" />
+      )}
+
       {/* Top Header */}
-      <header style={{ 
-        gridColumn: '2 / 3',
-        height: "64px", 
-        backgroundColor: "var(--surface)", 
-        borderBottom: "1px solid var(--border)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "0 var(--space-4)",
-        zIndex: 10
-      }}>
-        {/* Right Header Section */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
-            <div style={{ position: "relative" }}>
+      <header className="dashboard-header">
+        <div className="dashboard-header-inner">
+          <div className="header-left-group">
+            <button
+              type="button"
+              className="sidebar-toggle"
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              <Menu size={22} />
+            </button>
+            <div className="header-search-wrap" style={{ position: "relative" }}>
               <Search size={18} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", cursor: "pointer", zIndex: 2 }} onClick={handleSearch} />
               <input 
                 type="text" 
@@ -150,13 +181,13 @@ function DashboardLayoutContent({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                style={{ paddingLeft: "36px", width: "300px", height: "38px", backgroundColor: "var(--background)" }}
+                className="header-search-input"
               />
             </div>
 
             {/* Global Header Wallet Integration (Talent Accounts) */}
             {(activeRole === 'professional' || activeRole === 'researcher') && (
-              <div style={{ 
+              <div className="hide-tablet header-wallet-pill" style={{ 
                 display: 'flex', 
                 alignItems: 'center', 
                 gap: '8px', 
@@ -181,7 +212,7 @@ function DashboardLayoutContent({
                 `}} />
                 <span style={{ fontSize: '12px', fontWeight: 500, color: '#115e59' }}>Wallet Balance:</span>
                 <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f766e' }}>
-                  {isWalletVisible ? `${availableBps ?? 150} BPs` : '*** BPs'}
+                  {isWalletVisible ? `${availableBps} BPs` : '*** BPs'}
                 </span>
                 <div onClick={() => setIsWalletVisible(!isWalletVisible)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', color: '#0f766e', marginLeft: '4px' }}>
                   {isWalletVisible ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -190,53 +221,37 @@ function DashboardLayoutContent({
             )}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
+          <div className="header-right-group">
             <button 
               onClick={() => setIsNotificationOpen(true)}
-              style={{ background: "none", border: "none", color: "var(--text-secondary)", position: "relative", cursor: "pointer" }}
+              style={{ background: "none", border: "none", color: "var(--text-secondary)", position: "relative", cursor: "pointer", flexShrink: 0 }}
             >
               <Bell size={20} />
               <span style={{ position: "absolute", top: "-2px", right: "-2px", width: "8px", height: "8px", backgroundColor: "var(--accent)", borderRadius: "50%" }}></span>
             </button>
             
             {/* User Profile Dropdown */}
-            <div style={{ position: "relative" }}>
+            <div ref={profileMenuRef} className="header-profile-menu-wrap">
               <button 
-                onClick={() => setIsProfileOpen(!isProfileOpen)}
-                style={{ 
-                  display: "flex", 
-                  alignItems: "center", 
-                  gap: "var(--space-2)", 
-                  background: "none", 
-                  border: "none", 
-                  cursor: "pointer",
-                  padding: "var(--space-1)",
-                  borderRadius: "var(--radius)",
-                  transition: "background 0.2s"
+                type="button"
+                className="header-profile-trigger"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsProfileOpen((open) => !open);
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "rgba(0,0,0,0.03)"}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}
+                aria-expanded={isProfileOpen}
+                aria-haspopup="menu"
+                title={profileData?.full_name || profileData?.email || "Account menu"}
               >
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: "14px", fontWeight: 600 }}>
+                <div className="hide-mobile header-profile-text">
+                  <div className="header-profile-name">
                     {profileData?.full_name || profileData?.user_metadata?.full_name || profileData?.user_metadata?.name || profileData?.email?.split('@')[0] || 'User'}
                   </div>
-                  <div style={{ fontSize: "12px", color: "var(--text-secondary)", textTransform: "capitalize" }}>
+                  <div className="header-profile-role">
                     {activeRole}
                   </div>
                 </div>
-                <div style={{ 
-                  width: "40px", 
-                  height: "40px", 
-                  borderRadius: "50%", 
-                  backgroundColor: "var(--primary)", 
-                  color: "white", 
-                  display: "flex", 
-                  alignItems: "center", 
-                  justifyContent: "center", 
-                  fontWeight: 700,
-                  overflow: "hidden"
-                }}>
+                <div className="header-profile-avatar">
                   {profileData?.user_metadata?.avatar_url || profileData?.avatar_url ? (
                     <img 
                       src={profileData?.user_metadata?.avatar_url || profileData?.avatar_url} 
@@ -252,19 +267,7 @@ function DashboardLayoutContent({
               </button>
 
               {isProfileOpen && (
-                <div style={{
-                  position: "absolute",
-                  top: "100%",
-                  right: 0,
-                  marginTop: "8px",
-                  width: "260px",
-                  backgroundColor: "white",
-                  borderRadius: "12px",
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
-                  border: "1px solid var(--border)",
-                  zIndex: 1100,
-                  overflow: "hidden"
-                }}>
+                <div className="header-profile-menu" role="menu">
                   <div style={{ padding: "12px 16px", borderBottom: "1px solid var(--border)", backgroundColor: "var(--background)" }}>
                     <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                       Switch Account Workspace
@@ -275,7 +278,12 @@ function DashboardLayoutContent({
                     {availableRoles.filter(r => r.id !== activeRole).map((role) => (
                       <button
                         key={role.id}
-                        onClick={() => handleWorkspaceSwitch(role.id)}
+                        type="button"
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleWorkspaceSwitch(role.id);
+                        }}
                         disabled={switching === role.id}
                         style={{
                           width: "100%",
@@ -327,7 +335,7 @@ function DashboardLayoutContent({
       </header>
 
       {/* Sidebar */}
-      <aside className="sidebar" style={{ gridColumn: '1 / 2', gridRow: '1 / 3', padding: 0 }}>
+      <aside className={`sidebar dashboard-sidebar${isSidebarOpen ? ' open' : ''}`}>
         {/* Logo Section */}
         <Link href="/dashboard" style={{ height: "64px", padding: "0 var(--space-4)", display: "flex", alignItems: "center", gap: "var(--space-1)", textDecoration: 'none', borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
           <Globe size={24} color="var(--accent)" />
@@ -340,6 +348,10 @@ function DashboardLayoutContent({
               key={item.path} 
               href={item.path} 
               className={`sidebar-nav-item ${pathname === item.path ? 'active' : ''}`}
+              onClick={() => {
+                setIsProfileOpen(false);
+                closeSidebar();
+              }}
             >
               {item.icon}
               {item.name}
@@ -349,32 +361,19 @@ function DashboardLayoutContent({
       </aside>
 
       {/* Main Content Area */}
-      <main className="main-content" style={{ gridColumn: '2 / 3', gridRow: '2 / 3', overflowY: 'auto' }}>
+      <main className={`main-content dashboard-main${isMessagesRoute ? " dashboard-main--messages" : ""}`}>
         {children}
       </main>
 
       {/* Notification Slide-out Drawer */}
       {isNotificationOpen && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          right: 0,
-          height: '100vh',
-          width: '380px',
-          backgroundColor: '#ffffff',
-          boxShadow: '-4px 0 24px rgba(0, 0, 0, 0.08)',
-          borderLeft: '1px solid #e2e8f0',
-          zIndex: 999,
-          display: 'flex',
-          flexDirection: 'column',
-          animation: 'slideIn 0.3s ease-out'
-        }}>
-          <style dangerouslySetInnerHTML={{ __html: `
-            @keyframes slideIn {
-              from { transform: translateX(100%); }
-              to { transform: translateX(0); }
-            }
-          `}} />
+        <>
+          <div
+            className="notification-backdrop"
+            onClick={() => setIsNotificationOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="notification-drawer">
           <div style={{ 
             padding: 'var(--space-4)', 
             borderBottom: '1px solid var(--border)', 
@@ -427,6 +426,7 @@ function DashboardLayoutContent({
             </button>
           </div>
         </div>
+        </>
       )}
     </div>
   );

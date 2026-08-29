@@ -36,8 +36,8 @@ export default function IncomingRequests({ requests }: { requests: TalentRequest
           transition: 'transform 0.2s ease',
           cursor: 'default'
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div className="request-card-top">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', minWidth: 0 }}>
               <Link href={`/profile/${request.name.toLowerCase().replace(/\s+/g, '-')}`} style={{ textDecoration: 'none' }}>
                 <div style={{ 
                   width: '64px', 

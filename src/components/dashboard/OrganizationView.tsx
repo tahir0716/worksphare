@@ -14,12 +14,7 @@ export default function OrganizationView() {
     <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
 
       {/* Stats Grid */}
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(3, 1fr)', 
-        gap: 'var(--space-6)',
-        marginBottom: 'var(--space-8)'
-      }}>
+      <div className="grid-metrics" style={{ marginBottom: 'var(--space-8)' }}>
         {stats.map((stat, i) => (
           <div key={i} style={{ 
             backgroundColor: 'white', 
@@ -40,7 +35,7 @@ export default function OrganizationView() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 'var(--space-6)' }}>
+      <div className="grid-split">
         {/* Team Activity */}
         <div style={{ backgroundColor: 'white', borderRadius: '16px', border: '1px solid var(--border)', overflow: 'hidden' }}>
           <div style={{ padding: 'var(--space-4)', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

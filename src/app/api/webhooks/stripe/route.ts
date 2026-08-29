@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createServiceRoleClient } from '@/lib/supabase/server'
+import { setIsSubscribed } from '@/lib/profiles/subscription'
+import { fulfillCheckoutSession } from '@/lib/stripe/fulfillment'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: '2026-04-22.dahlia',
+  apiVersion: '2026-05-27.dahlia',
 })
 
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET
@@ -24,8 +26,9 @@ export async function POST(req: Request) {
 
     try {
       event = stripe.webhooks.constructEvent(body, signature, endpointSecret)
-    } catch (err: any) {
-      console.error(`Webhook signature verification failed: ${err.message}`)
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Invalid signature'
+      console.error(`Webhook signature verification failed: ${message}`)
       return NextResponse.json({ error: 'Webhook Error' }, { status: 400 })
     }
 
@@ -33,18 +36,9 @@ export async function POST(req: Request) {
 
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object as Stripe.Checkout.Session
-      const userId = session.metadata?.user_id || session.client_reference_id
-
-      if (userId) {
-        // Upgrade the user to premium
-        const { error } = await supabase
-          .from('profiles')
-          .update({ is_subscribed: true })
-          .eq('id', userId)
-
-        if (error) {
-          console.error('Error updating user subscription status:', error)
-        }
+      const result = await fulfillCheckoutSession(supabase, session)
+      if (!result.ok) {
+        console.error('Checkout fulfillment failed:', result.error)
       }
     } else if (
       event.type === 'customer.subscription.updated' ||
@@ -56,10 +50,7 @@ export async function POST(req: Request) {
 
       if (userId) {
         const isSubscribed = status === 'active' || status === 'trialing'
-        const { error } = await supabase
-          .from('profiles')
-          .update({ is_subscribed: isSubscribed })
-          .eq('id', userId)
+        const { error } = await setIsSubscribed(supabase, userId, isSubscribed)
 
         if (error) {
           console.error('Error updating user subscription status on update/delete:', error)
@@ -68,7 +59,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ received: true })
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Webhook processing failed:', err)
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
   }

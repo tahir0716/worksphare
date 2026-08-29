@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-01-27' as any, // Using latest or requested version
+  apiVersion: '2026-05-27.dahlia',
 });
 
 export const PLATFORM_COMMISSION = parseFloat(process.env.STRIPE_PLATFORM_COMMISSION || '0.10');

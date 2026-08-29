@@ -1,8 +1,12 @@
 -- Run this in your Supabase SQL Editor
 ALTER TABLE profiles
-  ADD COLUMN onboarding_completed BOOLEAN DEFAULT false,
-  ADD COLUMN profile_data JSONB DEFAULT '{}'::jsonb,
-  ADD COLUMN level INT DEFAULT 1,
-  ADD COLUMN ecosystem_score INT DEFAULT 50,
-  ADD COLUMN hiring_integrity DECIMAL(3,2) DEFAULT 0.00,
-  ADD COLUMN compliance INT DEFAULT 100;
+  ADD COLUMN IF NOT EXISTS onboarding_completed BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS profile_data JSONB DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS level INT DEFAULT 1,
+  ADD COLUMN IF NOT EXISTS ecosystem_score INT DEFAULT 50,
+  ADD COLUMN IF NOT EXISTS hiring_integrity DECIMAL(3,2) DEFAULT 0.00,
+  ADD COLUMN IF NOT EXISTS compliance INT DEFAULT 100,
+  ADD COLUMN IF NOT EXISTS full_name TEXT,
+  ADD COLUMN IF NOT EXISTS selected_role TEXT,
+  ADD COLUMN IF NOT EXISTS is_subscribed BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS bidding_points INT DEFAULT 0;

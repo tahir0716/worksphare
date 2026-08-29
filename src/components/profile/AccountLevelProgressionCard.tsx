@@ -73,7 +73,7 @@ export function AccountLevelProgressionCard({ progression }: { progression: Prof
         </div>
 
         {/* Metric 3: Historical Profile Rating Status Badge Grid Row */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', paddingTop: '8px' }}>
+        <div className="grid-2" style={{ paddingTop: '8px' }}>
           <div style={{ backgroundColor: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
             <p style={{ fontSize: '10px', textTransform: 'uppercase', fontWeight: 700, color: '#94a3b8', margin: '0 0 4px 0' }}>Review Rating</p>
             <p style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: progression.historicalRating >= 4.8 ? '#16a34a' : '#ef4444' }}>
